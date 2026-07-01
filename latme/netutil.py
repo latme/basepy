@@ -26,3 +26,13 @@ def is_opened_udp_port(ip: str, port: int, timeout_s=2):
     except Exception:
         return False
 
+
+def is_ready_for_ssh(ip: str, port: int, timeout_s=3):
+    try:
+        sk = socket.create_connection((ip, port), 1)
+        sk.settimeout(timeout_s)
+        is_ready = sk.recv(256).startswith(b'SSH-')
+        sk.close()
+        return is_ready
+    except Exception:
+        return False
