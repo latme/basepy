@@ -220,8 +220,13 @@ class RunnerSSH(RunnerBase):
 
 
 class RunnerSerial(RunnerBase):
-    def __init__(self, port: str, baudrate: int = 115200, parity: int = serial.PARITY_NONE,
-                 stopbits: int = serial.STOPBITS_ONE, logfile: str = None):
+    def __init__(self, port: str, baudrate: int = 115200, parity=None, stopbits=None,
+                 logfile: str = None):
+        if parity is None:
+            parity = serial.PARITY_NONE
+        if stopbits is None:
+            stopbits = serial.STOPBITS_ONE
+
         super().__init__(logfile)
         self.ser = serial.Serial()
         self.ser.port = port
